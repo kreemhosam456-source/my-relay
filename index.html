@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>أداة الاختبار</title>
+  <style>
+    body { font-family: sans-serif; max-width: 720px; margin: 30px auto; padding: 0 15px; }
+    input, button { width: 100%; padding: 10px; margin-bottom: 10px; font-size: 16px; }
+    pre { background: #eee; padding: 12px; max-height: 380px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h3>تجربة جلب رابط</h3>
+  <input id="worker" value="https://snowy-fire-6874.kreemhosam456.workers.dev" />
+  <input id="target" placeholder="حط الرابط مثل https://example.com" />
+  <button onclick="runTest()">جرب</button>
+  <pre id="res">النتيجة هتظهر هنا</pre>
+
+  <script>
+    async function runTest() {
+      const w = document.getElementById("worker").value.trim().replace(/\/+$/, "");
+      const t = document.getElementById("target").value.trim();
+      const box = document.getElementById("res");
+      box.textContent = "بيحمّل...";
+      try {
+        const r = await fetch(`${w}/?url=${encodeURIComponent(t)}`);
+        const txt = await r.text();
+        box.textContent = `Status: ${r.status}\n\n` + txt.slice(0, 4000);
+      } catch (e) {
+        box.textContent = "حصل خطأ: " + e.message;
+      }
+    }
+  </script>
+</body>
+</html>
